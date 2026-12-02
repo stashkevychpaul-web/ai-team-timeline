@@ -1,136 +1,57 @@
-<!doctype html><html lang="uk"><meta charset="utf-8">
-<title>Timeline — AI Team</title>
+<!doctype html><html lang="uk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Team — тиждень 30.11–04.12</title>
 <style>
   *{box-sizing:border-box}
-  body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#fff;color:#1a1f2e;font-size:13px}
+  body{margin:0;font-family:-apple-system,Segoe UI,Roboto,sans-serif;background:#fff;color:#1a1f2e;font-size:13px}
   header{padding:16px 22px 10px;border-bottom:1px solid #eef0f3}
   h1{margin:0 0 3px;font-size:17px} .sub{color:#8a93a3;font-size:12.5px} .sub b{color:#5a6376}
-  .bar2{display:flex;gap:14px;align-items:center;padding:8px 22px;flex-wrap:wrap;font-size:12px;color:#667085;border-bottom:1px solid #f0f2f5}
-  .pill{background:#f3f4f7;border-radius:20px;padding:3px 12px;font-weight:600;color:#475467}
-  .legend{display:flex;gap:13px;flex-wrap:wrap;align-items:center}
+  .wrap{overflow-x:auto;padding:14px 22px 8px}
+  .grid{display:grid;grid-template-columns:200px repeat(5,minmax(170px,1fr));min-width:1050px;max-width:1240px;border:1px solid #e6e9ee;border-radius:10px;overflow:hidden}
+  .wkhd{grid-column:2 / -1;background:#0369a1;color:#fff;font-weight:700;font-size:12.5px;padding:7px 12px}
+  .hd{background:#f8fafc;border-bottom:1px solid #e6e9ee;font-size:12px;color:#667085;font-weight:600;display:flex;align-items:center;padding:0 12px}
+  .dh{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:7px 4px;border-left:1px solid #e6e9ee;border-bottom:1px solid #e6e9ee;background:#f8fafc;position:relative}
+  .dh .wd{font-size:10.5px;color:#98a2b3} .dh .dn{font-size:13px;font-weight:700;color:#344054}
+  .dh.today .dn{color:#0369a1}
+  .dh .tag{position:absolute;top:3px;right:5px;font-size:9px;background:#0369a1;color:#fff;border-radius:8px;padding:0 5px}
+  .row{display:contents}
+  .nm{display:flex;align-items:center;gap:9px;padding:8px 10px;border-bottom:1px solid #f0f2f5;border-right:1px solid #e6e9ee;background:#fff}
+  .row.alt .nm{background:#f7f9fc}
+  .av{width:28px;height:28px;border-radius:50%;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .pmeta{flex:1;min-width:0} .pn{font-weight:600;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pr{font-size:10.5px;color:#aeb6c2} .ph{font-size:12px;color:#98a2b3;font-weight:700}
+  .dc{border-left:1px solid #e6e9ee;border-bottom:1px solid #f0f2f5;padding:6px 6px 5px;display:flex;flex-direction:column;gap:4px;min-height:58px;background:#fff}
+  .row.alt .dc{background:#f7f9fc}
+  .dc.over-bg{background:#fef3f2}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#fff;border-radius:6px;padding:4px 8px;min-height:24px;font-size:11.5px;font-weight:600;box-shadow:0 1px 2px rgba(16,24,40,.12);text-shadow:0 1px 1px rgba(0,0,0,.2)}
+  .bar.off{justify-content:space-between}
+  .bl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .bh{white-space:nowrap;font-weight:700;font-size:11px;flex:0 0 auto}
+  .tot{font-weight:500;opacity:.85}
+  .free{margin-top:auto;font-size:11px;color:#98a2b3;text-align:center;padding:4px 6px;border-radius:6px;border:1px dashed #d0d5dd;background:repeating-linear-gradient(45deg,#f5f6f8 0 6px,#eceef2 6px 12px)}
+  .over{font-size:11px;color:#d92d20;font-weight:700;text-align:center}
+  .foot{display:flex;gap:24px;flex-wrap:wrap;padding:12px 22px 28px;font-size:12px;color:#475467}
+  .card{border:1px solid #e6e9ee;border-radius:10px;padding:12px 16px;min-width:240px;max-width:520px}
+  .card h3{margin:0 0 8px;font-size:12.5px;color:#344054}
+  .card table td{padding:2px 14px 2px 0}
+  .lgs{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}
   .lg{display:inline-flex;align-items:center;gap:5px} .lg i{width:12px;height:12px;border-radius:3px;display:inline-block}
-  .pakbtn{cursor:pointer;font-family:inherit;font-size:11.5px;font-weight:700;color:#fff;background:var(--p);border:1.5px solid var(--p);border-radius:14px;padding:3px 12px;display:inline-flex;align-items:center;gap:6px;transition:all .12s;user-select:none}
-  .pakbtn::before{content:"";width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.95)}
-  .pakbtn:hover{filter:brightness(1.06)}
-  .pakbtn.off{background:transparent;color:#98a2b3;border-color:#d7dbe0}
-  .pakbtn.off::before{background:#cdd3da}
-  .tlwrap{overflow-x:auto;padding-bottom:6px}
-  .tl{width:1384px}
-  .hrow,.prow{display:flex;align-items:stretch}
-  .namecol,.namecol-wrap{position:sticky;left:0;z-index:5;background:#fff;width:210px;min-width:210px;border-right:1px solid #e6e9ee}
-  .hrow .namecol{display:flex;align-items:center;padding:0 14px;color:#8a93a3;font-weight:600;font-size:12px}
-  .months{display:flex} .mcell{font-size:12px;font-weight:700;color:#344054;padding:6px 8px;border-right:1px solid #eef0f3;white-space:nowrap;overflow:hidden}
-  .days{display:flex}
-  .dcell{display:flex;flex-direction:column;align-items:center;padding:4px 0;border-right:1px solid #eef0f3;border-bottom:1px solid #e6e9ee}
-  .dcell .wd{font-size:9px;color:#aeb6c2} .dcell .dn{font-size:12px;color:#475467;font-weight:600}
-  .dcell.we{background:#fafbfc} .dcell.we .dn{color:#c2c9d4}
-  .dcell.today{box-shadow:inset 0 3px 0 #0ea5e9} .dcell.today .dn{color:#0ea5e9;font-weight:800}
-  .dcell.ddl{background:#fef3f2} .dcell.ddl .dn{color:#d92d20;font-weight:800}
-  .prow{border-bottom:1px solid #f0f2f5}
-  .prow.alt .namecol-wrap{background:#eaeef4}
-  .prow.alt .cell{background:#eef2f7}
-  .prow.alt .cell.we{background:#e3e8f0}
-  .namecol-wrap{display:flex;align-items:center;gap:10px;padding:0 12px}
-  .av{width:30px;height:30px;border-radius:50%;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
-  .pmeta{flex:1;min-width:0} .pn{font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .pr{font-size:11px;color:#aeb6c2} .ph{font-size:12px;color:#98a2b3;font-weight:600}
-  .track{position:relative;flex:0 0 auto}
-  .msrow .namecol{display:flex;align-items:center;font-size:11px;color:#aeb6c2;padding:0 14px}
-  .bg{position:absolute;inset:0}
-  .cell{position:absolute;top:0;bottom:0;border-right:1px solid #eef0f3}
-  .cell.we{background:#fafbfc}
-  .todayline{position:absolute;top:0;bottom:0;width:2px;background:#0ea5e9;z-index:2}
-  .wcell{font-size:12px;font-weight:600;color:#667085;padding:7px 10px;border-left:3px solid #344054;white-space:nowrap;overflow:hidden;background:#f8fafc;box-sizing:border-box}
-  .wcell b{font-size:13px;font-weight:800} .wcell .wd8{font-weight:500;opacity:.8;margin-left:6px}
-  .wcell.cur{background:#0369a1;color:#fff} .wcell.nxt{background:#047857;color:#fff}
-  .wkline{position:absolute;top:0;bottom:0;width:0;border-left:3px solid #98a2b3;z-index:2}
-  .wkline.cur{border-left-color:#344054}
-  .vline{position:absolute;top:0;bottom:0;z-index:4;cursor:help;transition:opacity .12s}
-  .vline.major{width:3px;margin-left:-1px;background:#7a5af8;opacity:.38}
-  .vline.ddl{width:3px;margin-left:-1px;background:#d92d20;opacity:.55}
-  .vline.week{width:0;border-left:2px dashed #f59e0b;opacity:.45}
-  .vline:hover{opacity:.95}
-  .unavail{position:absolute;top:0;bottom:0;left:0;z-index:1;background:repeating-linear-gradient(45deg,#f5f6f8,#f5f6f8 5px,#eceef2 5px,#eceef2 10px)}
-  .bar{position:absolute;height:26px;background:var(--c);border-radius:6px;z-index:3;box-shadow:0 1px 2px rgba(16,24,40,.12);overflow:hidden;transition:opacity .15s,filter .15s}
-  .bar.dim{opacity:.12;filter:grayscale(1)}
-  .bar.done{opacity:.5;filter:grayscale(.35)}
-  .bar.done .bl{text-decoration:line-through;text-decoration-color:rgba(255,255,255,.7)}
-  .bl{position:absolute;left:2px;max-width:calc(100% - 4px);padding:0 6px;background:var(--c);border-radius:5px;top:0;line-height:26px;color:#fff;font-weight:600;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .gap{position:absolute;top:0;bottom:0;background:#c3c9d2;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.35) 0 4px,transparent 4px 8px);z-index:1}
-  .bl,.br{z-index:2;text-shadow:0 1px 2px rgba(0,0,0,.25)}
-  .br{position:absolute;right:6px;top:0;line-height:26px;color:#fff;font-weight:700;font-size:10.5px;opacity:.95}
-  .msrow{background:#fcfcfd;align-items:flex-start}
-  .msm{position:absolute;transform:translateX(3px);display:inline-flex;align-items:center;gap:3px;white-space:nowrap;cursor:help;z-index:6;line-height:1;background:#fcfcfd;padding:1px 4px;border-radius:4px}
-  .msm.msend{transform:translateX(-3px) translateX(-100%)}
-  .msm .msi{font-size:11px}
-  .msm .mst{font-size:10.5px;font-weight:700;color:#7c6ad6}
-  .msm.major .msi{color:#7a5af8} .msm.major .mst{color:#5b3fd6}
-  .msm.week .msi{color:#f59e0b} .msm.week .mst{color:#b45309;font-weight:600}
-  .msm.ddl .msi{color:#d92d20} .msm.ddl .mst{color:#d92d20}
-  .msm:hover{z-index:40}
-  .mstip{position:absolute;top:19px;left:0;display:none;width:215px;white-space:normal;background:#1a1f2e;color:#eef0f3;font-size:11px;font-weight:500;line-height:1.5;padding:8px 11px;border-radius:7px;box-shadow:0 6px 18px rgba(16,24,40,.3);z-index:40}
-  .mstip b{display:block;margin-bottom:4px;color:#fff;font-size:11.5px}
-  .msm.msend .mstip{left:auto;right:0}
-  .msm:hover .mstip{display:block}
-  .summary{display:flex;gap:24px;flex-wrap:wrap;padding:18px 22px 30px}
-  .card{background:#fff;border:1px solid #e6e9ee;border-radius:12px;padding:14px 18px}
-  .card h3{margin:0 0 10px;font-size:13px;color:#475467}
-  .card table{font-size:12px;border-collapse:collapse} .card td{padding:3px 14px 3px 0}
-  .big{font-size:22px;font-weight:800} .ok{color:#067647} .warn{color:#b54708}
-  .note{font-size:12px;color:#667085;max-width:330px;line-height:1.55}
-  code{background:#f3f4f7;padding:1px 5px;border-radius:4px;font-size:11px}
-</style>
+</style></head><body>
 <header>
-  <h1>📆 AI Team</h1>
-  <div class="sub">Реліз <b>04.12.2026</b> · Flame and Blame + ассет-паки.</div>
+  <h1>📆 AI Team — тиждень 30.11–04.12</h1>
+  <div class="sub">Годин на день: <b>8г</b> · пн–пт · «вільно» = незаплановано · «понад» = перевантаження</div>
 </header>
-<div class="bar2">
-  <span class="pill">156 год загалом</span>
-  <span class="pill">капасіті 8г/день · пн–пт · перелив ≤0г</span>
-  <div class="legend">
-    <span class="lg"><i style="background:repeating-linear-gradient(45deg,#f5f6f8,#f5f6f8 4px,#eceef2 4px,#eceef2 8px)"></i>недоступний</span>
-    <span class="lg">◆ віха</span><span class="lg">🏁 реліз</span>
+<div class="wrap">
+  <div class="grid">
+    <div class="wkhd">Поточний тиждень · 30.11–04.12</div>
+    <div class="hd">Команда</div>
+    <div class="dh"><span class="wd">Пн</span><span class="dn">30.11</span></div><div class="dh"><span class="wd">Вт</span><span class="dn">01.12</span></div><div class="dh today"><span class="wd">Ср</span><span class="dn">02.12</span><span class="tag">сьогодні</span></div><div class="dh"><span class="wd">Чт</span><span class="dn">03.12</span></div><div class="dh"><span class="wd">Пт</span><span class="dn">04.12</span></div>
+    <div class="row"><div class="nm"><div class="av" style="background:#7a5af8">П3</div><div class="pmeta"><div class="pn">Паша 3д</div><div class="pr">3D</div></div><div class="ph">40г</div></div><div class="dc"><div class="bar" style="background:#dc2626" title="Hose Pistol — 4г · Flame and Blame"><span class="bl">🔥 Hose Pistol</span><span class="bh">4г</span></div><div class="bar" style="background:#dc2626" title="New Characters Integration — 4г · Flame and Blame"><span class="bl">🔥 New Characters Integration</span><span class="bh">4г</span></div></div><div class="dc"><div class="bar" style="background:#dc2626" title="Hose Pistol — 2г · Flame and Blame"><span class="bl">🔥 Hose Pistol</span><span class="bh">2г</span></div><div class="bar" style="background:#dc2626" title="New Characters Integration — 2г · Flame and Blame"><span class="bl">🔥 New Characters Integration</span><span class="bh">2г</span></div><div class="bar" style="background:#dc2626" title="Art Style Unification — 4г · Flame and Blame · привести всі моделі в грі до одного стилю"><span class="bl">🔥 Art Style Unification</span><span class="bh">4г</span></div></div><div class="dc"><div class="bar" style="background:#d97706" title="Meshi Presentation Outline — 2г · Meshi"><span class="bl">📊 Meshi Presentation Outline</span><span class="bh">2г</span></div><div class="bar" style="background:#dc2626" title="Art Style Unification — 4г · Flame and Blame · привести всі моделі в грі до одного стилю"><span class="bl">🔥 Art Style Unification</span><span class="bh">4г</span></div><div class="bar" style="background:#dc2626" title="Destroyed Walls — 2г · Flame and Blame"><span class="bl">🔥 Destroyed Walls</span><span class="bh">2г</span></div></div><div class="dc"><div class="bar" style="background:#dc2626" title="Art Style Unification — 4г · Flame and Blame · привести всі моделі в грі до одного стилю"><span class="bl">🔥 Art Style Unification</span><span class="bh">4г</span></div><div class="bar" style="background:#0d9488" title="Mythic MOBA Kit — 2г · Asset Packs"><span class="bl">📦 Mythic MOBA Kit</span><span class="bh">2г</span></div><div class="bar" style="background:#dc2626" title="Snow — 2г · Flame and Blame"><span class="bl">🔥 Snow</span><span class="bh">2г</span></div></div><div class="dc"><div class="bar" style="background:#0d9488" title="Mythic MOBA Kit — 2г · Asset Packs"><span class="bl">📦 Mythic MOBA Kit</span><span class="bh">2г</span></div><div class="bar" style="background:#dc2626" title="Material Consolidation — 6г · Flame and Blame · звести матеріали до ~10 спільних, прибрати дублі текстур"><span class="bl">🔥 Material Consolidation</span><span class="bh">6г</span></div></div></div><div class="row alt"><div class="nm"><div class="av" style="background:#0ea5e9">Я3</div><div class="pmeta"><div class="pn">Ярік 3д</div><div class="pr">3D</div></div><div class="ph">0г</div></div><div class="dc"><div class="bar off" style="background:#5b6472"><span class="bl">Відпустка</span><span class="bh">8г</span></div></div><div class="dc"><div class="bar off" style="background:#5b6472"><span class="bl">Відпустка</span><span class="bh">8г</span></div></div><div class="dc"><div class="bar off" style="background:#5b6472"><span class="bl">Відпустка</span><span class="bh">8г</span></div></div><div class="dc"><div class="bar off" style="background:#5b6472"><span class="bl">Відпустка</span><span class="bh">8г</span></div></div><div class="dc"><div class="bar off" style="background:#5b6472"><span class="bl">Відпустка</span><span class="bh">8г</span></div></div></div><div class="row"><div class="nm"><div class="av" style="background:#f59e0b">О3</div><div class="pmeta"><div class="pn">Остап 3д</div><div class="pr">3D</div></div><div class="ph">40г</div></div><div class="dc"><div class="bar" style="background:#dc2626" title="NPC Characters — final — 8г · Flame and Blame"><span class="bl">🔥 NPC Characters — final</span><span class="bh">8г</span></div></div><div class="dc"><div class="bar" style="background:#dc2626" title="NPC Characters — final — 6г · Flame and Blame"><span class="bl">🔥 NPC Characters — final</span><span class="bh">6г</span></div><div class="bar" style="background:#dc2626" title="Main Character Update — 2г · Flame and Blame"><span class="bl">🔥 Main Character Update</span><span class="bh">2г</span></div></div><div class="dc"><div class="bar" style="background:#dc2626" title="Furniture — 8г · Flame and Blame"><span class="bl">🔥 Furniture</span><span class="bh">8г</span></div></div><div class="dc"><div class="bar" style="background:#dc2626" title="Station — 2nd floor — 8г · Flame and Blame"><span class="bl">🔥 Station — 2nd floor</span><span class="bh">8г</span></div></div><div class="dc"><div class="bar" style="background:#dc2626" title="Station — 2nd floor — 8г · Flame and Blame"><span class="bl">🔥 Station — 2nd floor</span><span class="bh">8г</span></div></div></div><div class="row alt"><div class="nm"><div class="av" style="background:#10b981">Д3</div><div class="pmeta"><div class="pn">Діма 3д</div><div class="pr">3D</div></div><div class="ph">40г</div></div><div class="dc"><div class="bar" style="background:#0d9488" title="Tycoon Building Kit — 2г · Asset Packs"><span class="bl">📦 Tycoon Building Kit</span><span class="bh">2г</span></div><div class="bar" style="background:#dc2626" title="Modular Car v1.0 — 6г · Flame and Blame · салон + місця кріплення спорядження"><span class="bl">🔥 Modular Car v1.0</span><span class="bh">6г</span></div></div><div class="dc"><div class="bar" style="background:#dc2626" title="Modular Car v1.0 — 6г · Flame and Blame · салон + місця кріплення спорядження"><span class="bl">🔥 Modular Car v1.0</span><span class="bh">6г</span></div><div class="bar" style="background:#dc2626" title="Trap Props — 2г · Flame and Blame"><span class="bl">🔥 Trap Props</span><span class="bh">2г</span></div></div><div class="dc"><div class="bar" style="background:#dc2626" title="Modular Car v1.0 — 3г · Flame and Blame · салон + місця кріплення спорядження"><span class="bl">🔥 Modular Car v1.0</span><span class="bh">3г</span></div><div class="bar" style="background:#dc2626" title="Fire Gear — 2г · Flame and Blame · вогнегасник, сокира, пінна граната — звірити з трейлером"><span class="bl">🔥 Fire Gear</span><span class="bh">2г</span></div><div class="bar" style="background:#dc2626" title="Street &amp; Houses — 3г · Flame and Blame"><span class="bl">🔥 Street &amp; Houses</span><span class="bh">3г</span></div></div><div class="dc"><div class="bar" style="background:#dc2626" title="Street &amp; Houses — 8г · Flame and Blame"><span class="bl">🔥 Street &amp; Houses</span><span class="bh">8г</span></div></div><div class="dc"><div class="bar" style="background:#dc2626" title="Street &amp; Houses — 8г · Flame and Blame"><span class="bl">🔥 Street &amp; Houses</span><span class="bh">8г</span></div></div></div><div class="row"><div class="nm"><div class="av" style="background:#ef4444">І3</div><div class="pmeta"><div class="pn">Ігор 3д</div><div class="pr">3D</div></div><div class="ph">40г</div></div><div class="dc"><div class="bar" style="background:#0d9488" title="Tower Defence Pack — 8г · Asset Packs"><span class="bl">📦 Tower Defence Pack</span><span class="bh">8г</span></div></div><div class="dc"><div class="bar" style="background:#0d9488" title="Tower Defence Pack — 8г · Asset Packs"><span class="bl">📦 Tower Defence Pack</span><span class="bh">8г</span></div></div><div class="dc"><div class="bar" style="background:#0d9488" title="Tower Defence Pack — 8г · Asset Packs"><span class="bl">📦 Tower Defence Pack</span><span class="bh">8г</span></div></div><div class="dc"><div class="bar" style="background:#0d9488" title="Tower Defence Pack — 8г · Asset Packs"><span class="bl">📦 Tower Defence Pack</span><span class="bh">8г</span></div></div><div class="dc"><div class="bar" style="background:#0d9488" title="Tower Defence Pack — 8г · Asset Packs"><span class="bl">📦 Tower Defence Pack</span><span class="bh">8г</span></div></div></div><div class="row alt"><div class="nm"><div class="av" style="background:#ec4899">ДА</div><div class="pmeta"><div class="pn">Діма аніматор</div><div class="pr">Риги / анімації</div></div><div class="ph">0г</div></div><div class="dc"></div><div class="dc"></div><div class="dc"></div><div class="dc"></div><div class="dc"></div></div>
   </div>
 </div>
-<div class="tlwrap">
-  <div class="tl">
-    <div class="hrow"><div class="namecol">Команда</div><div class="months"><div class="wcell cur" style="width:1174px"><b>Поточний тиждень</b> <span class="wd8">30.11–04.12</span></div></div></div>
-    <div class="hrow"><div class="namecol"></div><div class="days"><div class="dcell" style="width:230px"><span class="wd">Пн</span><span class="dn">30</span></div><div class="dcell today" style="width:240px"><span class="wd">Вт</span><span class="dn">1</span></div><div class="dcell" style="width:240px"><span class="wd">Ср</span><span class="dn">2</span></div><div class="dcell" style="width:230px"><span class="wd">Чт</span><span class="dn">3</span></div><div class="dcell ddl" style="width:234px"><span class="wd">Пт</span><span class="dn">4</span></div></div></div>
-    <div class="prow msrow"><div class="namecol">Віхи</div><div class="track" style="width:1174px;height:29px"><div class="bg" style="width:1174px"><div class="cell" style="left:0px;width:230px"></div><div class="cell" style="left:230px;width:240px"></div><div class="cell" style="left:470px;width:240px"></div><div class="cell" style="left:710px;width:230px"></div><div class="cell" style="left:940px;width:234px"></div></div></div></div>
-    <div class="prow" style="height:100px"><div class="namecol-wrap" style="height:100px"><div class="av" style="background:#7a5af8">П3</div><div class="pmeta"><div class="pn">Паша 3д</div><div class="pr">3D</div></div><div class="ph">38г</div></div><div class="track" style="width:1174px;height:100px"><div class="bg" style="width:1174px"><div class="cell" style="left:0px;width:230px"></div><div class="cell" style="left:230px;width:240px"></div><div class="cell" style="left:470px;width:240px"></div><div class="cell" style="left:710px;width:230px"></div><div class="cell" style="left:940px;width:234px"></div></div><div class="bar" data-proj="fnb" style="left:2px;width:466px;top:7px;--c:#dc2626;--p:#dc2626" title="Hose Pistol — 6г · 30.11–01.12 · 30.11: 4г, 01.12: 2г"><span class="bl" style="left:0px;max-width:422px">🔥 Hose Pistol</span><span class="br">6г</span></div><div class="bar" data-proj="fnb" style="left:232px;width:236px;top:37px;--c:#dc2626;--p:#dc2626" title="New Characters Integration — 6г · 01.12–01.12 · 01.12: 6г"><span class="bl" style="left:0px;max-width:192px">🔥 New Characters Integration</span><span class="br">6г</span></div><div class="bar" data-proj="meshi" style="left:472px;width:236px;top:7px;--c:#d97706;--p:#d97706" title="Meshi Presentation Outline — 2г · 02.12–02.12 · 02.12: 2г"><span class="bl" style="left:0px;max-width:192px">📊 Meshi Presentation Outline</span><span class="br">2г</span></div><div class="bar" data-proj="fnb" style="left:472px;width:466px;top:37px;--c:#dc2626;--p:#dc2626" title="Art Style Unification — привести всі моделі в грі до одного стилю — 10г · 02.12–03.12 · 02.12: 6г, 03.12: 4г"><span class="bl" style="left:0px;max-width:422px">🔥 Art Style Unification</span><span class="br">10г</span></div><div class="bar" data-proj="fnb" style="left:472px;width:236px;top:67px;--c:#dc2626;--p:#dc2626" title="Destroyed Walls — 2г · 02.12–02.12 · 02.12: 2г"><span class="bl" style="left:0px;max-width:192px">🔥 Destroyed Walls</span><span class="br">2г</span></div><div class="bar" data-proj="packs" style="left:712px;width:460px;top:7px;--c:#0d9488;--p:#0d9488" title="Mythic MOBA Kit — 4г · 03.12–04.12 · 03.12: 2г, 04.12: 2г"><span class="bl" style="left:0px;max-width:416px">📦 Mythic MOBA Kit</span><span class="br">4г</span></div><div class="bar" data-proj="fnb" style="left:712px;width:226px;top:67px;--c:#dc2626;--p:#dc2626" title="Snow — 2г · 03.12–03.12 · 03.12: 2г"><span class="bl" style="left:0px;max-width:182px">🔥 Snow</span><span class="br">2г</span></div><div class="bar" data-proj="fnb" style="left:942px;width:230px;top:37px;--c:#dc2626;--p:#dc2626" title="Material Consolidation — звести матеріали до ~10 спільних, прибрати дублі текстур — 6г · 04.12–04.12 · 04.12: 6г"><span class="bl" style="left:0px;max-width:186px">🔥 Material Consolidation</span><span class="br">6г</span></div></div></div><div class="prow alt" style="height:52px"><div class="namecol-wrap" style="height:52px"><div class="av" style="background:#0ea5e9">Я3</div><div class="pmeta"><div class="pn">Ярік 3д</div><div class="pr">3D</div></div><div class="ph">0г</div></div><div class="track" style="width:1174px;height:52px"><div class="bg" style="width:1174px"><div class="cell" style="left:0px;width:230px"></div><div class="cell" style="left:230px;width:240px"></div><div class="cell" style="left:470px;width:240px"></div><div class="cell" style="left:710px;width:230px"></div><div class="cell" style="left:940px;width:234px"></div></div><div class="bar" data-proj="other" style="left:2px;width:1170px;top:7px;--c:#5b6472;--p:#64748b" title="Відпустка — 40г · 30.11–04.12 · 30.11: 8г, 01.12: 8г, 02.12: 8г, 03.12: 8г, 04.12: 8г"><span class="bl" style="left:0px;max-width:1166px">🧩 Відпустка</span></div></div></div><div class="prow" style="height:70px"><div class="namecol-wrap" style="height:70px"><div class="av" style="background:#f59e0b">О3</div><div class="pmeta"><div class="pn">Остап 3д</div><div class="pr">3D</div></div><div class="ph">40г</div></div><div class="track" style="width:1174px;height:70px"><div class="bg" style="width:1174px"><div class="cell" style="left:0px;width:230px"></div><div class="cell" style="left:230px;width:240px"></div><div class="cell" style="left:470px;width:240px"></div><div class="cell" style="left:710px;width:230px"></div><div class="cell" style="left:940px;width:234px"></div></div><div class="bar" data-proj="fnb" style="left:2px;width:466px;top:7px;--c:#dc2626;--p:#dc2626" title="NPC Characters — final — 14г · 30.11–01.12 · 30.11: 8г, 01.12: 6г"><span class="bl" style="left:0px;max-width:422px">🔥 NPC Characters — final</span><span class="br">14г</span></div><div class="bar" data-proj="fnb" style="left:232px;width:236px;top:37px;--c:#dc2626;--p:#dc2626" title="Main Character Update — 2г · 01.12–01.12 · 01.12: 2г"><span class="bl" style="left:0px;max-width:192px">🔥 Main Character Update</span><span class="br">2г</span></div><div class="bar" data-proj="fnb" style="left:472px;width:236px;top:7px;--c:#dc2626;--p:#dc2626" title="Furniture — 8г · 02.12–02.12 · 02.12: 8г"><span class="bl" style="left:0px;max-width:192px">🔥 Furniture</span><span class="br">8г</span></div><div class="bar" data-proj="fnb" style="left:712px;width:460px;top:7px;--c:#dc2626;--p:#dc2626" title="Station — 2nd floor — 16г · 03.12–04.12 · 03.12: 8г, 04.12: 8г"><span class="bl" style="left:0px;max-width:416px">🔥 Station — 2nd floor</span><span class="br">16г</span></div></div></div><div class="prow alt" style="height:70px"><div class="namecol-wrap" style="height:70px"><div class="av" style="background:#10b981">Д3</div><div class="pmeta"><div class="pn">Діма 3д</div><div class="pr">3D</div></div><div class="ph">38г</div></div><div class="track" style="width:1174px;height:70px"><div class="bg" style="width:1174px"><div class="cell" style="left:0px;width:230px"></div><div class="cell" style="left:230px;width:240px"></div><div class="cell" style="left:470px;width:240px"></div><div class="cell" style="left:710px;width:230px"></div><div class="cell" style="left:940px;width:234px"></div></div><div class="bar" data-proj="packs" style="left:2px;width:226px;top:7px;--c:#0d9488;--p:#0d9488" title="Tycoon Building Kit — 2г · 30.11–30.11 · 30.11: 2г"><span class="bl" style="left:0px;max-width:182px">📦 Tycoon Building Kit</span><span class="br">2г</span></div><div class="bar" data-proj="fnb" style="left:2px;width:466px;top:37px;--c:#dc2626;--p:#dc2626" title="Modular Car v1.0 — салон + місця кріплення спорядження — 10г · 30.11–01.12 · 30.11: 6г, 01.12: 4г"><span class="bl" style="left:0px;max-width:422px">🔥 Modular Car v1.0</span><span class="br">10г</span></div><div class="bar" data-proj="fnb" style="left:232px;width:236px;top:7px;--c:#dc2626;--p:#dc2626" title="Trap Props — 2г · 01.12–01.12 · 01.12: 2г"><span class="bl" style="left:0px;max-width:192px">🔥 Trap Props</span><span class="br">2г</span></div><div class="bar" data-proj="fnb" style="left:472px;width:236px;top:7px;--c:#dc2626;--p:#dc2626" title="Fire Gear — вогнегасник, сокира, пінна граната — звірити з трейлером — 2г · 02.12–02.12 · 02.12: 2г"><span class="bl" style="left:0px;max-width:192px">🔥 Fire Gear</span><span class="br">2г</span></div><div class="bar" data-proj="fnb" style="left:472px;width:700px;top:37px;--c:#dc2626;--p:#dc2626" title="Street & Houses — 22г · 02.12–04.12 · 02.12: 6г, 03.12: 8г, 04.12: 8г"><span class="bl" style="left:0px;max-width:656px">🔥 Street & Houses</span><span class="br">22г</span></div></div></div><div class="prow" style="height:52px"><div class="namecol-wrap" style="height:52px"><div class="av" style="background:#ef4444">І3</div><div class="pmeta"><div class="pn">Ігор 3д</div><div class="pr">3D</div></div><div class="ph">40г</div></div><div class="track" style="width:1174px;height:52px"><div class="bg" style="width:1174px"><div class="cell" style="left:0px;width:230px"></div><div class="cell" style="left:230px;width:240px"></div><div class="cell" style="left:470px;width:240px"></div><div class="cell" style="left:710px;width:230px"></div><div class="cell" style="left:940px;width:234px"></div></div><div class="bar" data-proj="packs" style="left:2px;width:1170px;top:7px;--c:#0d9488;--p:#0d9488" title="Tower Defence Pack — 40г · 30.11–04.12 · 30.11: 8г, 01.12: 8г, 02.12: 8г, 03.12: 8г, 04.12: 8г"><span class="bl" style="left:0px;max-width:1126px">📦 Tower Defence Pack</span><span class="br">40г</span></div></div></div><div class="prow alt" style="height:52px"><div class="namecol-wrap" style="height:52px"><div class="av" style="background:#ec4899">ДА</div><div class="pmeta"><div class="pn">Діма аніматор</div><div class="pr">Риги / анімації</div></div><div class="ph">0г</div></div><div class="track" style="width:1174px;height:52px"><div class="bg" style="width:1174px"><div class="cell" style="left:0px;width:230px"></div><div class="cell" style="left:230px;width:240px"></div><div class="cell" style="left:470px;width:240px"></div><div class="cell" style="left:710px;width:230px"></div><div class="cell" style="left:940px;width:234px"></div></div></div></div>
-  </div>
+<div class="foot">
+  <div class="card"><h3>Годин у тижні</h3><table><tr><td>Паша 3д</td><td>40г</td></tr><tr><td>Ярік 3д</td><td>0г</td></tr><tr><td>Остап 3д</td><td>40г</td></tr><tr><td>Діма 3д</td><td>40г</td></tr><tr><td>Ігор 3д</td><td>40г</td></tr><tr><td>Діма аніматор</td><td>0г</td></tr></table></div>
+  <div class="card"><h3>Перенос на наступний тиждень</h3><div><b>Діма 3д</b>: 3г — Street &amp; Houses 3г (07.12)</div></div>
+  <div class="card"><h3>Проєкти</h3><div class="lgs"><span class="lg"><i style="background:#dc2626"></i>🔥 Flame and Blame</span><span class="lg"><i style="background:#d97706"></i>📊 Meshi</span><span class="lg"><i style="background:#0d9488"></i>📦 Asset Packs</span><span class="lg"><i style="background:#5b6472"></i>🧩 Інше</span></div></div>
 </div>
-<div class="summary">
-  <div class="card"><h3>Завантаження по людях</h3>
-    <table><tr><td><b>Людина</b></td><td><b>Роль</b></td><td><b>Годин</b></td><td><b>Кінець</b></td></tr>
-    <tr><td>Паша 3д</td><td>3D</td><td>38 г</td><td>04.12</td></tr><tr><td>Ярік 3д</td><td>3D</td><td>0 г</td><td>04.12</td></tr><tr><td>Остап 3д</td><td>3D</td><td>40 г</td><td>04.12</td></tr><tr><td>Діма 3д</td><td>3D</td><td>38 г</td><td>04.12</td></tr><tr><td>Ігор 3д</td><td>3D</td><td>40 г</td><td>04.12</td></tr><tr><td>Діма аніматор</td><td>Риги / анімації</td><td>0 г</td><td>04.12</td></tr></table>
-  </div>
-  <div class="card"><h3>Контроль строків</h3>
-    <div>Контент готовий: <span class="big">04.12</span></div>
-    <div style="margin:4px 0">Реліз: <b>04.12</b></div>
-    <div>Буфер на ревʼю сторів: <span class="big warn">0 дн.</span></div>
-  </div>
-  <div class="card"><h3>Як правити</h3>
-    <div class="note">Джерело правди — <code>timeline.json</code>. Задачі пакуються в дні автоматично
-      (порядок у JSON = порядок виконання; <code>start</code> — якір). Посунути = змінити
-      порядок/години/якір → перегенерувати. Або скажи мені «посунь X» / «додай задачу Z».</div>
-  </div>
-</div>
-<script>
-function togglePak(b){
-  b.classList.toggle('off');
-  var off={};
-  document.querySelectorAll('.pakbtn.off').forEach(function(x){ off[x.dataset.proj]=1; });
-  document.querySelectorAll('.bar[data-proj]').forEach(function(bar){
-    bar.classList.toggle('dim', !!off[bar.dataset.proj]);
-  });
-}
-function scrollToToday(){
-  var w=document.querySelector('.tlwrap'), t=document.querySelector('.todayline');
-  if(!w||!t) return;
-  var wr=w.getBoundingClientRect(), tr=t.getBoundingClientRect();
-  w.scrollLeft += (tr.left - wr.left) - 230;
-}
-window.addEventListener('load', scrollToToday);
-</script>
-</html>
+</body></html>
